@@ -29,11 +29,24 @@ npm run build:data
 # Force fresh download from data.ransomware.live
 npm run refresh:data
 
+# Override diff sanity guardrails after a legitimate upstream cleanup
+node scripts/build-dataset.mjs --refresh --force
+
+# Run automated pipeline guardrail tests
+npm test
+
 # Preview the standalone site locally
 npm run serve
 ```
 
 > **Note on Ransomware.live rate limits:** Each static file on `data.ransomware.live` (`posts.json`, `victims.json`, `victims.csv`) allows one download every 30 minutes per IP. `scripts/build-dataset.mjs` automatically caches downloads in `.cache/` and falls through sources if one returns HTTP 429.
+
+## Pipeline Guardrails & CI Safety
+
+- **Diff & sanity validation:** Before writing `site/data/ransomware-race.json`, `scripts/build-dataset.mjs` validates schema integrity, near-zero record/group floors, and baseline diffs (rejecting >5% drops in `totalRecords` or `includedGroups`, `endMonth` regressions, or historical month zero-outs/sharp drops).
+- **Anomaly diagnostics:** Historical backfills, >3× recent-month surges, and single-group mass dumps are surfaced as non-blocking warnings in logs and `$GITHUB_STEP_SUMMARY`.
+- **Safe GitHub Pages deployment:** If validation fails in `.github/workflows/update-and-deploy.yml`, the existing `site/data/ransomware-race.json` is never overwritten, the `deploy` job is skipped so the last known-good Pages site stays live, and the workflow fails so GitHub sends a failure notification.
+- **Manual override:** Legitimate large upstream cleanups can be approved locally with `--force` or via **Actions → Refresh Ransomware.live data and deploy Pages → Run workflow** with `force: true` (fatal schema/empty-feed errors cannot be bypassed).
 
 ## Publishing to GitHub Pages
 

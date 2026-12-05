@@ -1,0 +1,7 @@
+[
+  { "company": "Acme Corp", "threat_actor": "lockbit3", "seen_at": "2025-12-01" },
+  { "company": "Beta LLC", "threat_actor": "akira", "seen_at": "2025-12-02" },
+  { "company": "Gamma Inc", "threat_actor": "qilin", "seen_at": "2025-12-03" },
+  { "company": "Delta Ltd", "threat_actor": "play", "seen_at": "2025-12-04" },
+  { "company": "Epsilon SA", "threat_actor": "clop", "seen_at": "2025-12-05" }
+]

@@ -7,6 +7,7 @@
   "scripts": {
     "build:data": "node scripts/build-dataset.mjs",
     "refresh:data": "node scripts/build-dataset.mjs --refresh",
+    "test": "node --test",
     "serve": "npx --yes serve site"
   }
 }

@@ -1,0 +1,12 @@
+[
+  { "post_title": "V1", "group_name": "lockbit3", "discovered": "unknown" },
+  { "post_title": "V2", "group_name": "lockbit3", "discovered": "N/A" },
+  { "post_title": "V3", "group_name": "akira", "discovered": "12/01/2025" },
+  { "post_title": "V4", "group_name": "akira", "discovered": "invalid-date" },
+  { "post_title": "V5", "group_name": "qilin", "discovered": "2025-99-01" },
+  { "post_title": "V6", "group_name": "qilin", "discovered": "soon" },
+  { "post_title": "V7", "group_name": "play", "discovered": "" },
+  { "post_title": "V8", "group_name": "play", "discovered": "TBD" },
+  { "post_title": "V9", "group_name": "clop", "discovered": "2025-12-01" },
+  { "post_title": "V10", "group_name": "medusa", "discovered": "2025-12-02" }
+]

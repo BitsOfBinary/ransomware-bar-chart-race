@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Bypass diff sanity guardrails for legitimate large upstream cleanups"
+        required: false
+        type: boolean
+        default: false
   schedule:
     # Weekly on Monday at 06:00 UTC
     - cron: "0 6 * * 1"
@@ -29,18 +35,35 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Run pipeline tests
+        run: npm test
+
       - name: Refresh aggregated dataset from Ransomware.live
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: node scripts/build-dataset.mjs --refresh
+        env:
+          FORCE_UPDATE: ${{ inputs.force == true && 'true' || 'false' }}
+        run: |
+          if [ "$FORCE_UPDATE" = "true" ]; then
+            echo "Running dataset refresh with --force override..."
+            node scripts/build-dataset.mjs --refresh --force
+          else
+            node scripts/build-dataset.mjs --refresh
+          fi
 
       - name: Commit updated dataset if changed
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          FORCE_UPDATE: ${{ inputs.force == true && 'true' || 'false' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet site/data/ransomware-race.json; then
             git add site/data/ransomware-race.json
-            git commit -m "chore(data): weekly Ransomware.live refresh"
+            if [ "$FORCE_UPDATE" = "true" ]; then
+              git commit -m "chore(data): forced Ransomware.live refresh"
+            else
+              git commit -m "chore(data): weekly Ransomware.live refresh"
+            fi
             git push
           else
             echo "No changes in dataset."
