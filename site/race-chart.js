@@ -579,7 +579,7 @@ export async function mountRansomwareRace(container, options = {}) {
             <button type="button" data-topn="10">Top 10</button>
             <button type="button" data-topn="15">Top 15</button>
           </div>
-          <button type="button" class="rw-btn" data-action="export-csv" title="Download Flourish-compatible CSV for this view">Export CSV</button>
+          <button type="button" class="rw-btn" data-action="export-csv" title="Download CSV for this view">Export CSV</button>
         </div>
       </div>
 
