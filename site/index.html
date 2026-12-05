@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ransomware Leak Site Bar Chart Race</title>
+    <meta
+      name="description"
+      content="Animated bar chart race tracking ransomware leak-site threat actors over time using Ransomware.live data."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg-page: #faf9f6;
+        --bg-surface: #f2efe9;
+        --bg-surface-muted: #eae6de;
+        --border-subtle: #e2ddd3;
+        --border-strong: #c8c1b4;
+        --text-primary: #1c1b19;
+        --text-secondary: #524f49;
+        --text-muted: #78736a;
+        --accent: #b45309;
+        --accent-hover: #92400e;
+        --accent-soft: rgba(180, 83, 9, 0.09);
+        --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      .dark {
+        color-scheme: dark;
+        --bg-page: #151514;
+        --bg-surface: #1d1c1a;
+        --bg-surface-muted: #252421;
+        --border-subtle: #2b2926;
+        --border-strong: #3f3c37;
+        --text-primary: #e7e5e0;
+        --text-secondary: #a6a196;
+        --text-muted: #736f66;
+        --accent: #d98a3c;
+        --accent-hover: #ebb06e;
+        --accent-soft: rgba(217, 138, 60, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg-page);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+
+      .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 0.45rem 0 0;
+        max-width: 68ch;
+        font-size: 0.94rem;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+      }
+
+      .header-actions a,
+      .header-actions button {
+        appearance: none;
+        border: 1px solid var(--border-strong);
+        border-radius: 0.375rem;
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        padding: 0.4rem 0.75rem;
+        font: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 140ms ease, color 140ms ease;
+      }
+
+      .header-actions a:hover,
+      .header-actions button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .notes {
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+
+      .notes a {
+        color: var(--text-primary);
+        text-decoration: underline;
+        text-decoration-color: var(--border-strong);
+        text-underline-offset: 3px;
+      }
+
+      .notes a:hover {
+        color: var(--accent);
+        text-decoration-color: var(--accent);
+      }
+    </style>
+    <script>
+      (() => {
+        const stored = localStorage.getItem("theme");
+        if (stored === "light") document.documentElement.classList.remove("dark");
+        else document.documentElement.classList.add("dark");
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <div>
+          <h1>Ransomware Leak Site Bar Chart Race</h1>
+          <p class="subtitle">
+            Visualizing the rise, peaks, takedowns, and displacement of ransomware extortion groups over time.
+            Switch between trailing 12-month, trailing 3-month, and cumulative leak-site victim counts.
+          </p>
+        </div>
+        <div class="header-actions">
+          <a href="https://bitsofbinary.github.io/ransomware-race/">Blog view</a>
+          <a href="https://github.com/BitsOfBinary/ransomware-bar-chart-race" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button type="button" id="theme-toggle">Toggle theme</button>
+        </div>
+      </header>
+
+      <div id="race-root"></div>
+
+      <p class="notes">
+        Built from public leak-site tracking data published by
+        <a href="https://www.ransomware.live/" target="_blank" rel="noopener noreferrer">Ransomware.live</a>.
+        Posts are bucketed by discovery month (<code>discovered</code>) and refreshed weekly via GitHub Actions.
+        Leak-site counts reflect public extortion claims rather than total real-world incidents or ransom payments.
+      </p>
+    </main>
+
+    <script type="module">
+      import { mountRansomwareRace } from "./race-chart.js";
+
+      document.getElementById("theme-toggle")?.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+
+      mountRansomwareRace(document.getElementById("race-root"), {
+        dataUrls: ["./data/ransomware-race.json"],
+        defaultMode: "rolling12",
+        defaultTopN: 15,
+        defaultSpeed: 1,
+      });
+    </script>
+  </body>
+</html>

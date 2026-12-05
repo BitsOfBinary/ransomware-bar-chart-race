@@ -1,0 +1,12 @@
+{
+  "name": "ransomware-bar-chart-race",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive bar chart race visualizing ransomware leak-site threat actor activity over time using Ransomware.live data.",
+  "scripts": {
+    "build:data": "node scripts/build-dataset.mjs",
+    "refresh:data": "node scripts/build-dataset.mjs --refresh",
+    "serve": "npx --yes serve site"
+  }
+}
