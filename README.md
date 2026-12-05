@@ -3,7 +3,7 @@
 An interactive, dependency-free bar chart race tracking ransomware extortion leak-site activity over time, built on open data from [Ransomware.live](https://www.ransomware.live/).
 
 Live views:
-- **Blog page:** [https://bitsofbinary.github.io/ransomware-race/](https://bitsofbinary.github.io/ransomware-race/)
+- **Blog post:** [https://bitsofbinary.github.io/blog/ransomware-leak-site-bar-chart-race/](https://bitsofbinary.github.io/blog/ransomware-leak-site-bar-chart-race/)
 - **Standalone demo:** [https://bitsofbinary.github.io/ransomware-bar-chart-race/](https://bitsofbinary.github.io/ransomware-bar-chart-race/)
 
 ## Why a Rolling-Window Race?
@@ -12,7 +12,7 @@ All-time cumulative charts keep disrupted giants (like LockBit or Conti) near th
 
 ## Features
 
-- **Three aggregation modes:** `Rolling 12M` (default), `Rolling 3M`, and `Cumulative` (since Jan 2020)
+- **Three aggregation modes:** `12-Month Rolling` (default), `3-Month Rolling`, and `All-Time Total` (since Jan 2020)
 - **Interactive controls:** Play/pause (`Space`), replay, speed (`0.5×`–`3×`), `Top 10` / `Top 15`, timeline scrubber (`←` / `→`), and click-to-pin any threat actor
 - **Timeline milestones:** Contextual callouts for major disruptions and mass-exploitation waves
 - **CSV export:** Download a Flourish-compatible wide CSV for the active mode straight from the browser

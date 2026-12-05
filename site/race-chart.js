@@ -276,6 +276,18 @@ function injectStyles() {
       color: var(--rw-accent);
     }
 
+    .rw-mode-explain {
+      margin: 0.45rem 0 0;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--rw-text-sec);
+    }
+
+    .rw-mode-explain strong {
+      color: var(--rw-text);
+      font-weight: 600;
+    }
+
     .rw-chart-wrap {
       position: relative;
       width: 100%;
@@ -439,9 +451,22 @@ function buildModeSeries(data, mode) {
 }
 
 function modeDescription(mode) {
-  if (mode === "rolling3") return "Trailing 3-month posts";
-  if (mode === "cumulative") return "Cumulative posts since Jan 2020";
-  return "Trailing 12-month posts";
+  if (mode === "rolling3") return "Trailing 3-month total";
+  if (mode === "cumulative") return "Cumulative total since Jan 2020";
+  return "Trailing 12-month total";
+}
+
+function windowExplanation(mode, months, idx) {
+  const endLabel = formatMonth(months[idx]);
+  if (mode === "rolling3") {
+    const startIdx = Math.max(0, idx - 2);
+    return `Showing victims posted over the trailing 3 months (<strong>${formatMonth(months[startIdx])} &ndash; ${endLabel}</strong>). Highlights short-term surges and sudden takedowns.`;
+  }
+  if (mode === "cumulative") {
+    return `Showing cumulative victims posted since Jan 2020 (<strong>${formatMonth(months[0])} &ndash; ${endLabel}</strong>). Totals only grow and never shrink.`;
+  }
+  const startIdx = Math.max(0, idx - 11);
+  return `Showing victims posted over the trailing 12 months (<strong>${formatMonth(months[startIdx])} &ndash; ${endLabel}</strong>). Groups shrink and drop off once they go quiet.`;
 }
 
 function downloadCsv(data, mode, series) {
@@ -537,9 +562,9 @@ export async function mountRansomwareRace(container, options = {}) {
 
         <div class="rw-race-group">
           <div class="rw-seg" role="group" aria-label="Aggregation window">
-            <button type="button" data-mode="rolling12">Rolling 12M</button>
-            <button type="button" data-mode="rolling3">Rolling 3M</button>
-            <button type="button" data-mode="cumulative">Cumulative</button>
+            <button type="button" data-mode="rolling12" title="Victims posted in the trailing 12 months">12-Month Rolling</button>
+            <button type="button" data-mode="rolling3" title="Victims posted in the trailing 3 months">3-Month Rolling</button>
+            <button type="button" data-mode="cumulative" title="Cumulative victims posted since Jan 2020">All-Time Total</button>
           </div>
         </div>
 
@@ -568,6 +593,8 @@ export async function mountRansomwareRace(container, options = {}) {
           <button type="button" class="rw-pin-chip" data-el="pin-chip" hidden></button>
         </div>
       </div>
+
+      <p class="rw-mode-explain" data-el="mode-explain"></p>
 
       <div class="rw-chart-wrap" data-el="chart-wrap">
         <svg class="rw-chart-svg" data-el="svg"></svg>
@@ -608,6 +635,7 @@ export async function mountRansomwareRace(container, options = {}) {
   const exportBtn = rootEl.querySelector('[data-action="export-csv"]');
   const periodEl = rootEl.querySelector('[data-el="period"]');
   const totalEl = rootEl.querySelector('[data-el="total"]');
+  const modeExplainEl = rootEl.querySelector('[data-el="mode-explain"]');
   const milestoneEl = rootEl.querySelector('[data-el="milestone"]');
   const pinChip = rootEl.querySelector('[data-el="pin-chip"]');
   const scrubber = rootEl.querySelector('[data-el="scrubber"]');
@@ -731,6 +759,7 @@ export async function mountRansomwareRace(container, options = {}) {
     periodEl.textContent = formatMonth(data.months[nearestIdx]);
     const periodTotal = Math.round(interpolateAt(totals, c));
     totalEl.innerHTML = `${modeDescription(state.mode)}: <strong>${periodTotal.toLocaleString()}</strong>`;
+    modeExplainEl.innerHTML = windowExplanation(state.mode, data.months, nearestIdx);
 
     // Milestone callout
     let activeMilestone = null;
@@ -873,7 +902,7 @@ export async function mountRansomwareRace(container, options = {}) {
     state.lastTs = ts;
 
     if (state.playing) {
-      const monthsPerSec = 2.4 * state.speed;
+      const monthsPerSec = 1.2 * state.speed;
       state.cursor += monthsPerSec * dt;
       if (state.cursor >= T - 1) {
         state.cursor = T - 1;

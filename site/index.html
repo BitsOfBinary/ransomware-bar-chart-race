@@ -156,7 +156,7 @@
           </p>
         </div>
         <div class="header-actions">
-          <a href="https://bitsofbinary.github.io/ransomware-race/">Blog view</a>
+          <a href="https://bitsofbinary.github.io/blog/ransomware-leak-site-bar-chart-race/">Blog post</a>
           <a href="https://github.com/BitsOfBinary/ransomware-bar-chart-race" target="_blank" rel="noopener noreferrer">GitHub</a>
           <button type="button" id="theme-toggle">Toggle theme</button>
         </div>
@@ -164,12 +164,20 @@
 
       <div id="race-root"></div>
 
-      <p class="notes">
-        Built from public leak-site tracking data published by
-        <a href="https://www.ransomware.live/" target="_blank" rel="noopener noreferrer">Ransomware.live</a>.
-        Posts are bucketed by discovery month (<code>discovered</code>) and refreshed weekly via GitHub Actions.
-        Leak-site counts reflect public extortion claims rather than total real-world incidents or ransom payments.
-      </p>
+      <div class="notes">
+        <p>
+          <strong>Views:</strong>
+          <strong>12-Month Rolling</strong> sums each group's victim posts over the preceding 12 months so bars shrink and fade once a group goes quiet;
+          <strong>3-Month Rolling</strong> narrows the window to the past 3 months to highlight short-term surges and takedowns;
+          <strong>All-Time Total</strong> shows cumulative posts since Jan 2020.
+        </p>
+        <p>
+          Built from public leak-site tracking data published by
+          <a href="https://www.ransomware.live/" target="_blank" rel="noopener noreferrer">Ransomware.live</a>.
+          Posts are bucketed by discovery month (<code>discovered</code>) and refreshed weekly via GitHub Actions.
+          Leak-site counts reflect public extortion claims rather than total real-world incidents or ransom payments.
+        </p>
+      </div>
     </main>
 
     <script type="module">
