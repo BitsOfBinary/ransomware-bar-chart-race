@@ -47,3 +47,7 @@ npm run serve
 - Victim disclosure data is sourced from [Ransomware.live](https://www.ransomware.live/) (maintained by Julien Mousqueton).
 - Entries are bucketed by `discovered` month (falling back to `published` or `attackdate`) starting from `2020-01`.
 - Leak-site counts reflect public extortion posts rather than total real-world incidents or ransom payments.
+
+## License
+
+The code in this repository is licensed under the [MIT License](LICENSE). The underlying victim statistics and aggregated counts in `site/data/ransomware-race.json` are derived from [Ransomware.live](https://www.ransomware.live/) and remain subject to [Ransomware.live's Terms & Conditions](https://www.ransomware.live/terms) (including restrictions on commercial use and redistribution as an API/feed).
